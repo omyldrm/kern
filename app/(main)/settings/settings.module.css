@@ -1,0 +1,190 @@
+.page {
+  min-height: 100vh;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  background: var(--color-bg);
+  border-bottom: 0.5px solid var(--color-border);
+  padding: var(--spacing-md) var(--spacing-lg);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.backBtn {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  transition: color var(--transition);
+}
+
+.backBtn:hover {
+  color: var(--color-text-primary);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--color-text-primary);
+}
+
+.saveBtn {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--color-bg);
+  background: var(--color-text-primary);
+  border-radius: var(--radius-full);
+  padding: 6px 16px;
+  font-family: var(--font-sans);
+  transition: opacity var(--transition);
+}
+
+.saveBtn:hover {
+  opacity: 0.8;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.section {
+  padding: var(--spacing-lg);
+  border-bottom: 0.5px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.sectionLabel {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-hint);
+  text-transform: lowercase;
+}
+
+.avatarRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-surface-2);
+  border: 0.5px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.avatarBtn {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  border-bottom: 0.5px solid var(--color-border);
+  padding-bottom: 2px;
+  transition: color var(--transition);
+}
+
+.avatarBtn:hover {
+  color: var(--color-text-primary);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+}
+
+.input {
+  width: 100%;
+  background: var(--color-surface);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 12px var(--spacing-md);
+  font-size: 14px;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  transition: border-color var(--transition);
+}
+
+.input::placeholder {
+  color: var(--color-text-hint);
+}
+
+.input:focus {
+  border-color: var(--color-text-secondary);
+}
+
+.textarea {
+  width: 100%;
+  background: var(--color-surface);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 12px var(--spacing-md);
+  font-size: 14px;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  resize: none;
+  line-height: 1.6;
+  transition: border-color var(--transition);
+}
+
+.textarea::placeholder {
+  color: var(--color-text-hint);
+}
+
+.textarea:focus {
+  border-color: var(--color-text-secondary);
+}
+
+.sectionHint {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.leaguesLink {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: color var(--transition);
+}
+
+.leaguesLink:hover {
+  color: var(--color-text-primary);
+}
+
+.dangerBtn {
+  align-self: flex-start;
+  font-size: 12px;
+  color: #c0392b;
+  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  border: 0.5px solid #e8c4c0;
+  border-radius: var(--radius-md);
+  padding: 10px var(--spacing-md);
+  transition: all var(--transition);
+  background: #fdf5f4;
+}
+
+.dangerBtn:hover {
+  background: #f9e8e6;
+  border-color: #c0392b;
+}

@@ -1,0 +1,245 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  background: var(--color-bg);
+  border-bottom: 0.5px solid var(--color-border);
+  padding: var(--spacing-md) var(--spacing-lg);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cancelBtn {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  letter-spacing: 0.04em;
+  transition: color var(--transition);
+}
+
+.cancelBtn:hover {
+  color: var(--color-text-primary);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--color-text-primary);
+}
+
+.postBtn {
+  font-size: 13px;
+  color: var(--color-bg);
+  background: var(--color-text-primary);
+  border-radius: var(--radius-full);
+  padding: 6px 16px;
+  font-family: var(--font-sans);
+  letter-spacing: 0.06em;
+  transition: opacity var(--transition);
+}
+
+.postBtn:hover {
+  opacity: 0.8;
+}
+
+.photoUpload {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: var(--color-surface);
+  border-bottom: 0.5px solid var(--color-border);
+}
+
+.photoPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.photoPlaceholder:hover {
+  background: var(--color-surface-2);
+}
+
+.uploadIcon {
+  font-size: 32px;
+  color: var(--color-text-hint);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.uploadLabel {
+  font-size: 12px;
+  color: var(--color-text-hint);
+  letter-spacing: 0.06em;
+}
+
+.form {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.caption {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 0.5px solid var(--color-border);
+  padding-bottom: var(--spacing-md);
+  font-size: 14px;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  resize: none;
+  line-height: 1.6;
+}
+
+.caption::placeholder {
+  color: var(--color-text-hint);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+}
+
+.leaguePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.pill {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  transition: all var(--transition);
+  font-family: var(--font-sans);
+}
+
+.pill:hover {
+  border-color: var(--color-text-secondary);
+  color: var(--color-text-primary);
+}
+
+.pillActive {
+  background: var(--color-text-primary);
+  color: var(--color-bg);
+  border-color: var(--color-text-primary);
+}
+
+.garmentSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.garmentToggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 0.5px solid var(--color-border);
+  width: 100%;
+  transition: color var(--transition);
+}
+
+.garmentToggle:hover {
+  color: var(--color-text-primary);
+}
+
+.toggleArrow {
+  font-size: 14px;
+  color: var(--color-text-hint);
+}
+
+.garments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.garmentRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.garmentInputs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.garmentInput {
+  width: 100%;
+  background: var(--color-surface);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px var(--spacing-md);
+  font-size: 13px;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  transition: border-color var(--transition);
+}
+
+.garmentInput::placeholder {
+  color: var(--color-text-hint);
+}
+
+.garmentInput:focus {
+  border-color: var(--color-text-secondary);
+}
+
+.removeGarment {
+  font-size: 18px;
+  color: var(--color-text-hint);
+  padding: 8px;
+  transition: color var(--transition);
+  margin-top: 2px;
+}
+
+.removeGarment:hover {
+  color: var(--color-text-primary);
+}
+
+.addGarment {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  padding: var(--spacing-sm) 0;
+  transition: color var(--transition);
+  text-align: left;
+}
+
+.addGarment:hover {
+  color: var(--color-text-primary);
+}

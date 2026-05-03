@@ -1,0 +1,165 @@
+.page {
+  min-height: 100vh;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  background: var(--color-bg);
+  border-bottom: 0.5px solid var(--color-border);
+  padding: var(--spacing-md) var(--spacing-lg);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wordmark {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--color-text-primary);
+  letter-spacing: 0.04em;
+}
+
+.tabs {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.tab {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: all var(--transition);
+  font-family: var(--font-sans);
+}
+
+.tab:hover {
+  color: var(--color-text-primary);
+}
+
+.activeTab {
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-text-primary);
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+}
+
+.exploreHeader {
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-sm);
+}
+
+.exploreLabel {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-hint);
+}
+
+.exploreMosaic {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 3px;
+}
+
+.mosaicRow {
+  display: flex;
+  gap: 3px;
+  height: 240px;
+}
+
+.mosaicRowThree {
+  display: flex;
+  gap: 3px;
+  height: 140px;
+}
+
+.mosaicCell {
+  background: var(--color-surface-2);
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.mosaicLarge {
+  flex: 2;
+}
+
+.mosaicSmallCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mosaicSmallCol .mosaicCell {
+  flex: 1;
+}
+
+.mosaicMeta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--spacing-sm);
+  background: linear-gradient(transparent, rgba(30,28,25,0.55));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mosaicLeague {
+  font-size: 9px;
+  color: rgba(245,242,236,0.85);
+  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+}
+
+.mosaicLikes {
+  font-size: 10px;
+  color: rgba(245,242,236,0.7);
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  gap: var(--spacing-sm);
+  min-height: 40vh;
+}
+
+.emptyMosaic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: var(--spacing-sm);
+}
+
+.emptyText {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.emptyHint {
+  font-size: 12px;
+  color: var(--color-text-hint);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+

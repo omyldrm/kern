@@ -1,0 +1,10 @@
+.wrapper {
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.content {
+  padding-bottom: 80px;
+}

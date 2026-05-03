@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  username      String   @unique
+  email         String   @unique
+  passwordHash  String
+  avatarUrl     String?
+  bio           String?
+  createdAt     DateTime @default(now())
+
+  posts           Post[]
+  leagueMembers   LeagueMember[]
+  likes           Like[]
+  followers       Follow[]         @relation("following")
+  following       Follow[]         @relation("follower")
+  comments        Comment[]
+  reports         Report[]
+  seasonChampions SeasonChampion[]
+}
+
+model League {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  slug        String   @unique
+  description String
+  createdAt   DateTime @default(now())
+
+  posts           Post[]
+  members         LeagueMember[]
+  seasonChampions SeasonChampion[]
+}
+
+model LeagueMember {
+  id            String   @id @default(uuid())
+  userId        String
+  leagueId      String
+  allTimePoints Int      @default(0)
+  joinedAt      DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  league League @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, leagueId])
+}
+
+model Post {
+  id        String   @id @default(uuid())
+  userId    String
+  leagueId  String
+  mediaUrl  String
+  mediaType String
+  caption   String?
+  createdAt DateTime @default(now())
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  league      League       @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  likes       Like[]
+  comments    Comment[]
+  garmentTags GarmentTag[]
+  reports     Report[]
+}
+
+model Like {
+  id        String   @id @default(uuid())
+  userId    String
+  postId    String
+  leagueId  String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+}
+
+model Follow {
+  id          String   @id @default(uuid())
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+
+  follower  User @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("following", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  userId    String
+  postId    String
+  body      String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
+
+model GarmentTag {
+  id       String  @id @default(uuid())
+  postId   String
+  brand    String
+  itemName String
+  price    Float?
+  currency String?
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
+
+model Season {
+  id       String   @id @default(uuid())
+  name     String
+  startsAt DateTime
+  endsAt   DateTime
+
+  champions SeasonChampion[]
+}
+
+model SeasonChampion {
+  id       String @id @default(uuid())
+  seasonId String
+  leagueId String
+  userId   String
+  points   Int
+
+  season Season @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  league League @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Report {
+  id         String   @id @default(uuid())
+  reporterId String
+  postId     String
+  reason     String
+  status     String   @default("pending")
+  createdAt  DateTime @default(now())
+
+  reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  post     Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+}

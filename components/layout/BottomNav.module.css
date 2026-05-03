@@ -1,0 +1,116 @@
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: var(--color-bg);
+  border-top: 0.5px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 var(--spacing-md);
+  z-index: 100;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  padding: var(--spacing-sm) 0;
+  transition: opacity var(--transition);
+  opacity: 0.4;
+}
+
+.tab.active {
+  opacity: 1;
+}
+
+.tab:hover {
+  opacity: 0.7;
+}
+
+.label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.iconCircle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-text-primary);
+  display: block;
+}
+
+.iconCircleFilled {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-text-primary);
+  display: block;
+}
+
+.iconSquare {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-text-primary);
+  display: block;
+}
+
+.iconLines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.iconLines span {
+  display: block;
+  height: 1.5px;
+  background: var(--color-text-primary);
+  border-radius: 2px;
+}
+
+.iconLines span:nth-child(1) { width: 16px; }
+.iconLines span:nth-child(2) { width: 16px; }
+.iconLines span:nth-child(3) { width: 10px; }
+
+.tabPost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.postBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-text-primary);
+  color: var(--color-bg);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1;
+  transition: opacity var(--transition);
+}
+
+.postBtn:hover {
+  opacity: 0.8;
+}

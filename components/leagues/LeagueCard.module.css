@@ -1,0 +1,58 @@
+.card {
+  background: var(--color-surface);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  transition: border-color var(--transition);
+}
+
+.card:hover {
+  border-color: var(--color-text-secondary);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--color-text-primary);
+}
+
+.members {
+  font-size: 11px;
+  color: var(--color-text-hint);
+  letter-spacing: 0.06em;
+}
+
+.description {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.joinBtn {
+  align-self: flex-start;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 5px 14px;
+  transition: all var(--transition);
+  font-family: var(--font-sans);
+  margin-top: var(--spacing-xs);
+}
+
+.joinBtn:hover {
+  color: var(--color-bg);
+  background: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}
