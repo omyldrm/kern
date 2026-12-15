@@ -4,11 +4,6 @@
  
 Kern is a photo- and video-first social platform for fashion. Instead of chasing followers, users compete in **leagues**: aesthetic competitions where outfits are ranked against each other. There are deliberately **no DMs** and **no public follower counts**, so the focus stays on the content itself.
  
-🔗 **Live demo:** [your-kern-url.vercel.app](https://your-kern-url.vercel.app)
- 
-<!-- Add 2–3 screenshots here: feed, a league, a profile -->
-<!-- ![Feed](docs/screenshots/feed.png) -->
- 
 ---
  
 ## Features
