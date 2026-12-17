@@ -283,3 +283,33 @@
 .postBtn:disabled {
   opacity: 0.5;
 }
+
+/* Desktop: photo on the left, details on the right. */
+@media (min-width: 900px) {
+  .header {
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--spacing-xl);
+    max-width: 1080px;
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--spacing-xl);
+    align-items: start;
+  }
+
+  .photoUpload {
+    position: sticky;
+    top: 88px;
+    border: 0.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .form {
+    padding: 0;
+  }
+}

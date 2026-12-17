@@ -144,3 +144,13 @@
 .link:hover {
   opacity: 0.7;
 }
+/* Desktop: a centered card instead of a full-height column. */
+@media (min-width: 900px) {
+  .page {
+    min-height: auto;
+    margin: 8vh auto;
+    padding: 48px;
+    border: 0.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+}

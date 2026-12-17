@@ -1,0 +1,127 @@
+.sidebar {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 240px;
+    padding: var(--spacing-xl) var(--spacing-lg);
+    border-right: 0.5px solid var(--color-border);
+    background: var(--color-bg);
+    z-index: 100;
+  }
+}
+
+.wordmark {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--color-text-primary);
+  letter-spacing: 0.04em;
+  padding: 0 var(--spacing-sm);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-md);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 10px var(--spacing-sm);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+  transition: all var(--transition);
+}
+
+.link:hover {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+.active {
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+}
+
+.icon {
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.circle {
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+
+.square {
+  width: 14px;
+  height: 14px;
+  margin: 1px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid currentColor;
+}
+
+.filled {
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lines {
+  height: 12px;
+  margin: 2px 0;
+  border-top: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  position: relative;
+}
+
+.lines::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  border-top: 1.5px solid currentColor;
+  transform: translateY(-50%);
+}
+
+.postBtn {
+  display: block;
+  text-align: center;
+  background: var(--color-text-primary);
+  color: var(--color-bg);
+  border-radius: var(--radius-full);
+  padding: 12px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  transition: opacity var(--transition);
+}
+
+.postBtn:hover {
+  opacity: 0.85;
+}
+
+.footer {
+  margin-top: auto;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--color-text-hint);
+  font-family: var(--font-serif);
+  font-style: italic;
+  padding: 0 var(--spacing-sm);
+}

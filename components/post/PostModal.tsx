@@ -26,6 +26,7 @@ export default function PostModal({
         <button className={styles.close} onClick={onClose}>close</button>
         <PostCard
           post={post}
+          wide
           onDeleted={id => {
             onDeleted?.(id)
             onClose()

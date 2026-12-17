@@ -217,3 +217,52 @@
 .modalSubmit:hover {
   opacity: 0.85;
 }
+
+/* Desktop: leagues as a card grid, filters wrap, create dialog centered. */
+@media (min-width: 900px) {
+  .header {
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+
+  .header .wordmark {
+    visibility: hidden;
+  }
+
+  .searchRow,
+  .filters,
+  .leagues {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-left: var(--spacing-xl);
+    padding-right: var(--spacing-xl);
+  }
+
+  .searchRow {
+    padding-top: var(--spacing-lg);
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .leagues {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+    padding-bottom: var(--spacing-xl);
+  }
+
+  .leagues > .empty {
+    grid-column: 1 / -1;
+  }
+
+  .overlay {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal {
+    max-width: 480px;
+    border-radius: var(--radius-lg);
+  }
+}

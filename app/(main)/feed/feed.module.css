@@ -163,3 +163,41 @@
   text-align: center;
 }
 
+
+
+/* Desktop: the sidebar carries the wordmark; posts sit in a centered column. */
+@media (min-width: 900px) {
+  .header {
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+
+  .header .wordmark {
+    display: none;
+  }
+
+  .posts {
+    max-width: 600px;
+    margin: var(--spacing-lg) auto;
+    border: 0.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .exploreHeader,
+  .exploreMosaic {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .exploreHeader {
+    padding: var(--spacing-lg) var(--spacing-md) var(--spacing-sm);
+  }
+
+  .mosaicRow {
+    height: 460px;
+  }
+
+  .mosaicRowThree {
+    height: 300px;
+  }
+}

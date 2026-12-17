@@ -14,21 +14,21 @@ export default function BottomNav() {
       </Link>
 
       
-      <Link href="/feed" className={`${styles.tab} ${pathname === '/feed' ? styles.active : ''}`}>
+      <Link href="/feed" className={`${styles.tab} ${pathname.startsWith('/feed') ? styles.active : ''}`}>
         <span className={styles.icon}>
           <span className={styles.iconCircle} />
         </span>
         <span className={styles.label}>feed</span>
       </Link>
 
-      <Link href="/leagues" className={`${styles.tab} ${pathname === '/leagues' ? styles.active : ''}`}>
+      <Link href="/leagues" className={`${styles.tab} ${pathname.startsWith('/leagues') ? styles.active : ''}`}>
         <span className={styles.icon}>
           <span className={styles.iconSquare} />
         </span>
         <span className={styles.label}>leagues</span>
       </Link>
 
-      <Link href="/account" className={`${styles.tab} ${pathname === '/account' ? styles.active : ''}`}>
+      <Link href="/account" className={`${styles.tab} ${pathname.startsWith('/account') ? styles.active : ''}`}>
         <span className={styles.icon}>
           <span className={styles.iconCircleFilled} />
         </span>

@@ -114,3 +114,9 @@
 .postBtn:hover {
   opacity: 0.8;
 }
+
+@media (min-width: 900px) {
+  .nav {
+    display: none;
+  }
+}

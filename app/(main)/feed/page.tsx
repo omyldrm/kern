@@ -16,7 +16,7 @@ function MosaicCell({ post, large, onOpen }: { post: PostDTO; large?: boolean; o
   return (
     <button
       className={`${styles.mosaicCell} ${large ? styles.mosaicLarge : ''}`}
-      style={{ padding: 0, border: 'none' }}
+      style={{ padding: 0, border: 'none', textAlign: 'left' }}
       onClick={() => onOpen(post)}
       aria-label={`open post by ${post.author.username}`}
     >

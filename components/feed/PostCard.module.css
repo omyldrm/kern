@@ -204,3 +204,23 @@
   font-family: var(--font-serif);
   font-style: italic;
 }
+/* Desktop dialog: media on the left; header, actions, caption and comments on the right. */
+@media (min-width: 900px) {
+  .wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
+    grid-template-rows: repeat(9, min-content) 1fr;
+    border-bottom: none;
+    padding-bottom: var(--spacing-md);
+  }
+
+  .wide > * {
+    grid-column: 2;
+  }
+
+  .wide > .photo {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: start;
+  }
+}

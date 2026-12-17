@@ -15,9 +15,12 @@ import type { PostDTO } from '@/types'
 export default function PostCard({
   post,
   onDeleted,
+  wide = false,
 }: {
   post: PostDTO
   onDeleted?: (id: string) => void
+  /** On desktop, show the media beside the details (used in the post dialog). */
+  wide?: boolean
 }) {
   const [liked, setLiked] = useState(post.likedByMe)
   const [likeCount, setLikeCount] = useState(post.likeCount)
@@ -83,7 +86,7 @@ export default function PostCard({
   }
 
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${wide ? styles.wide : ''}`}>
       <div className={styles.top}>
         <Avatar url={post.author.avatarUrl} className={styles.avatar} />
         <div className={styles.meta}>

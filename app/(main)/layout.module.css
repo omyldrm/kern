@@ -8,3 +8,15 @@
 .content {
   padding-bottom: 80px;
 }
+
+@media (min-width: 900px) {
+  .wrapper {
+    max-width: none;
+  }
+
+  .content {
+    margin-left: 240px;
+    padding-bottom: 0;
+    min-width: 0;
+  }
+}

@@ -105,97 +105,100 @@ export default function NewPostPage() {
         onChange={e => pickFile(e.target.files?.[0])}
       />
 
-      <div className={styles.photoUpload}>
-        {preview ? (
-          <button className={styles.preview} onClick={() => fileInput.current?.click()} aria-label="change photo or video">
-            {isVideo ? (
-              <video className={styles.previewMedia} src={preview} muted playsInline loop autoPlay />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element -- local blob preview, not a remote image
-              <img className={styles.previewMedia} src={preview} alt="preview of your look" />
-            )}
-            <span className={styles.previewHint}>tap to change</span>
-          </button>
-        ) : (
-          <div className={styles.photoPlaceholder} onClick={() => fileInput.current?.click()}>
-            <span className={styles.uploadIcon}>+</span>
-            <span className={styles.uploadLabel}>tap to add photo or video</span>
-          </div>
-        )}
-      </div>
-
-      <div className={styles.form}>
-        {error && <p className={styles.error}>{error}</p>}
-
-        <textarea
-          className={styles.caption}
-          placeholder="say something about this look..."
-          value={caption}
-          maxLength={2200}
-          onChange={e => setCaption(e.target.value)}
-          rows={3}
-        />
-
-        <div className={styles.field}>
-          <label className={styles.label}>post to league</label>
-          <div className={styles.leaguePills}>
-            {leagues.map(league => (
-              <button
-                key={league.id}
-                className={`${styles.pill} ${selectedLeague === league.slug ? styles.pillActive : ''}`}
-                onClick={() => setSelectedLeague(league.slug)}
-              >
-                {league.name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className={styles.garmentSection}>
-          <button
-            className={styles.garmentToggle}
-            onClick={() => setShowGarments(s => !s)}
-          >
-            <span>tag garments</span>
-            <span className={styles.toggleArrow}>{showGarments ? '↑' : '↓'}</span>
-          </button>
-
-          {showGarments && (
-            <div className={styles.garments}>
-              {garments.map((g, i) => (
-                <div key={i} className={styles.garmentRow}>
-                  <div className={styles.garmentInputs}>
-                    <input
-                      className={styles.garmentInput}
-                      placeholder="brand"
-                      value={g.brand}
-                      maxLength={60}
-                      onChange={e => updateGarment(i, 'brand', e.target.value)}
-                    />
-                    <input
-                      className={styles.garmentInput}
-                      placeholder="item name"
-                      value={g.item}
-                      maxLength={80}
-                      onChange={e => updateGarment(i, 'item', e.target.value)}
-                    />
-                    <input
-                      className={styles.garmentInput}
-                      placeholder="price"
-                      value={g.price}
-                      onChange={e => updateGarment(i, 'price', e.target.value)}
-                    />
-                  </div>
-                  {garments.length > 1 && (
-                    <button className={styles.removeGarment} onClick={() => removeGarment(i)}>×</button>
-                  )}
-                </div>
-              ))}
-              {garments.length < 10 && (
-                <button className={styles.addGarment} onClick={addGarment}>+ add another</button>
+      {/* Phones stack photo and form; desktop puts them side by side. */}
+      <div className={styles.body}>
+        <div className={styles.photoUpload}>
+          {preview ? (
+            <button className={styles.preview} onClick={() => fileInput.current?.click()} aria-label="change photo or video">
+              {isVideo ? (
+                <video className={styles.previewMedia} src={preview} muted playsInline loop autoPlay />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element -- local blob preview, not a remote image
+                <img className={styles.previewMedia} src={preview} alt="preview of your look" />
               )}
+              <span className={styles.previewHint}>tap to change</span>
+            </button>
+          ) : (
+            <div className={styles.photoPlaceholder} onClick={() => fileInput.current?.click()}>
+              <span className={styles.uploadIcon}>+</span>
+              <span className={styles.uploadLabel}>tap to add photo or video</span>
             </div>
           )}
+        </div>
+
+        <div className={styles.form}>
+          {error && <p className={styles.error}>{error}</p>}
+
+          <textarea
+            className={styles.caption}
+            placeholder="say something about this look..."
+            value={caption}
+            maxLength={2200}
+            onChange={e => setCaption(e.target.value)}
+            rows={3}
+          />
+
+          <div className={styles.field}>
+            <label className={styles.label}>post to league</label>
+            <div className={styles.leaguePills}>
+              {leagues.map(league => (
+                <button
+                  key={league.id}
+                  className={`${styles.pill} ${selectedLeague === league.slug ? styles.pillActive : ''}`}
+                  onClick={() => setSelectedLeague(league.slug)}
+                >
+                  {league.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.garmentSection}>
+            <button
+              className={styles.garmentToggle}
+              onClick={() => setShowGarments(s => !s)}
+            >
+              <span>tag garments</span>
+              <span className={styles.toggleArrow}>{showGarments ? '↑' : '↓'}</span>
+            </button>
+
+            {showGarments && (
+              <div className={styles.garments}>
+                {garments.map((g, i) => (
+                  <div key={i} className={styles.garmentRow}>
+                    <div className={styles.garmentInputs}>
+                      <input
+                        className={styles.garmentInput}
+                        placeholder="brand"
+                        value={g.brand}
+                        maxLength={60}
+                        onChange={e => updateGarment(i, 'brand', e.target.value)}
+                      />
+                      <input
+                        className={styles.garmentInput}
+                        placeholder="item name"
+                        value={g.item}
+                        maxLength={80}
+                        onChange={e => updateGarment(i, 'item', e.target.value)}
+                      />
+                      <input
+                        className={styles.garmentInput}
+                        placeholder="price"
+                        value={g.price}
+                        onChange={e => updateGarment(i, 'price', e.target.value)}
+                      />
+                    </div>
+                    {garments.length > 1 && (
+                      <button className={styles.removeGarment} onClick={() => removeGarment(i)}>×</button>
+                    )}
+                  </div>
+                ))}
+                {garments.length < 10 && (
+                  <button className={styles.addGarment} onClick={addGarment}>+ add another</button>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

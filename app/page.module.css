@@ -134,3 +134,41 @@
   font-style: italic;
   padding-bottom: var(--spacing-lg);
 }
+/* Desktop: headline and buttons on the left, features on the right. */
+@media (min-width: 900px) {
+  .page {
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'top top'
+      'hero features'
+      'actions features'
+      'footer footer';
+    column-gap: 96px;
+    row-gap: var(--spacing-lg);
+    align-content: center;
+    padding: var(--spacing-xl) 64px;
+  }
+
+  .top { grid-area: top; }
+  .hero { grid-area: hero; align-self: end; }
+  .features { grid-area: features; align-self: center; padding: var(--spacing-lg) 0; }
+  .actions { grid-area: actions; flex-direction: row; align-self: start; }
+  .footer { grid-area: footer; padding-top: var(--spacing-xl); }
+
+  .headline {
+    font-size: 56px;
+  }
+
+  .sub {
+    font-size: 15px;
+    max-width: 420px;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    width: auto;
+    padding: 14px 32px;
+  }
+}

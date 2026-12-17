@@ -21,7 +21,7 @@ export default function LeagueCard({
     <article className={styles.card}>
       <div className={styles.top}>
         <Link href={`/leagues/${league.slug}`} className={styles.name}>#{league.name}</Link>
-        <span className={styles.members}>{league.members.toLocaleString()} members</span>
+        <span className={styles.members}>{league.members.toLocaleString()} {league.members === 1 ? 'member' : 'members'}</span>
       </div>
       <p className={styles.description}>{league.description}</p>
       <button

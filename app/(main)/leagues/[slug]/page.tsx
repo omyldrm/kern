@@ -78,7 +78,7 @@ export default function LeaguePage() {
       <div className={styles.hero}>
         <h1 className={styles.name}>#{league.name}</h1>
         <p className={styles.description}>{league.description}</p>
-        <span className={styles.members}>{league.memberCount.toLocaleString()} members</span>
+        <span className={styles.members}>{league.memberCount.toLocaleString()} {league.memberCount === 1 ? 'member' : 'members'}</span>
       </div>
 
       <div className={styles.tabs}>
@@ -93,21 +93,22 @@ export default function LeaguePage() {
         ))}
       </div>
 
-      {activeTab === 'posts' && (
-        posts === null ? null : posts.length > 0 ? (
-          <PostGrid
-            posts={posts}
-            gridClassName={styles.grid}
-            cellClassName={styles.gridCell}
-            onOpen={setOpenPost}
-          />
-        ) : (
-          <p className={styles.emptyText}>no looks here yet. be the first to post.</p>
-        )
-      )}
+      {/* Phones show one tab at a time; desktop shows posts and leaderboard side by side. */}
+      <div className={styles.body}>
+        <div className={activeTab !== 'posts' ? styles.mobileHidden : undefined}>
+          {posts === null ? null : posts.length > 0 ? (
+            <PostGrid
+              posts={posts}
+              gridClassName={styles.grid}
+              cellClassName={styles.gridCell}
+              onOpen={setOpenPost}
+            />
+          ) : (
+            <p className={styles.emptyText}>no looks here yet. be the first to post.</p>
+          )}
+        </div>
 
-      {activeTab === 'leaderboard' && (
-        <div className={styles.leaderboard}>
+        <div className={`${styles.leaderboard} ${activeTab !== 'leaderboard' ? styles.mobileHidden : ''}`}>
           {champion && (
             <div className={styles.seasonNote}>
               <span className={styles.seasonDot} />
@@ -135,7 +136,7 @@ export default function LeaguePage() {
             </div>
           ))}
         </div>
-      )}
+      </div>
 
       {openPost && (
         <PostModal

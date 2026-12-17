@@ -249,3 +249,57 @@
   font-family: var(--font-serif);
   font-style: italic;
 }
+
+
+/* Desktop: wider profile, four-column looks grid, centered followers dialog. */
+@media (min-width: 900px) {
+  .header {
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+
+  .header .wordmark {
+    visibility: hidden;
+  }
+
+  .profile,
+  .gridSection {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-left: var(--spacing-xl);
+    padding-right: var(--spacing-xl);
+  }
+
+  .profile {
+    padding-top: var(--spacing-xl);
+    border-bottom: none;
+  }
+
+  .avatar {
+    width: 112px;
+    height: 112px;
+  }
+
+  .avatarRow {
+    gap: var(--spacing-lg);
+  }
+
+  .gridSection {
+    border-top: 0.5px solid var(--color-border);
+    padding-top: var(--spacing-lg);
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .overlay {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal {
+    max-width: 420px;
+    border-radius: var(--radius-lg);
+  }
+}
