@@ -36,7 +36,7 @@ export default function RegisterPage() {
       const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, email, password }),
+        body: JSON.stringify({ username, email, password, leagues: selected }),
       })
 
       const data = await res.json()
@@ -47,9 +47,8 @@ export default function RegisterPage() {
         return
       }
 
-      localStorage.setItem('kern_user', JSON.stringify(data.user))
       router.push('/feed')
-    } catch (err) {
+    } catch {
       setError('something went wrong. try again.')
       setLoading(false)
     }

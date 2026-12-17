@@ -37,9 +37,8 @@ export default function LoginPage() {
         return
       }
 
-      localStorage.setItem('kern_user', JSON.stringify(data.user))
       router.push('/feed')
-    } catch (err) {
+    } catch {
       setError('something went wrong. try again.')
       setLoading(false)
     }

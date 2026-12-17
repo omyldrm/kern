@@ -212,3 +212,12 @@
   font-family: var(--font-serif);
   font-style: italic;
 }
+
+.emptyText {
+  font-size: 13px;
+  color: var(--color-text-hint);
+  font-family: var(--font-serif);
+  font-style: italic;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  text-align: center;
+}

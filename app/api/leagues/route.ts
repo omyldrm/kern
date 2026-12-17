@@ -1,5 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { getCurrentUser } from '@/lib/auth'
+import { isUniqueViolation, jsonError, readJson, serverError, str, unauthorized } from '@/lib/api'
+import type { LeagueSummaryDTO } from '@/types'
 
 function slugify(name: string) {
   return name
@@ -11,56 +14,70 @@ function slugify(name: string) {
 
 export async function GET() {
   try {
+    const user = await getCurrentUser()
+    if (!user) return unauthorized()
+
     const leagues = await prisma.league.findMany({
       orderBy: { createdAt: 'asc' },
-      include: { _count: { select: { members: true, posts: true } } },
+      include: {
+        _count: { select: { members: true, posts: true } },
+        members: { where: { userId: user.id }, select: { id: true } },
+      },
     })
 
-    return NextResponse.json({ leagues })
+    const result: LeagueSummaryDTO[] = leagues.map(l => ({
+      id: l.id,
+      name: l.name,
+      slug: l.slug,
+      description: l.description,
+      _count: l._count,
+      joined: l.members.length > 0,
+    }))
+
+    return NextResponse.json({ leagues: result })
   } catch (error) {
-    console.error(error)
-    return NextResponse.json({ error: 'something went wrong' }, { status: 500 })
+    return serverError(error)
   }
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   try {
-    const { name, description } = await req.json()
+    const user = await getCurrentUser()
+    if (!user) return unauthorized()
 
-    if (typeof name !== 'string' || typeof description !== 'string' || !name.trim() || !description.trim()) {
-      return NextResponse.json(
-        { error: 'missing name or description' },
-        { status: 400 }
-      )
+    const body = await readJson(req)
+    const name = str(body?.name)
+    const description = str(body?.description)
+
+    if (!name || !description) {
+      return jsonError('missing name or description', 400)
+    }
+    if (name.length > 40 || description.length > 300) {
+      return jsonError('name must be 40 characters or fewer, description 300 or fewer', 400)
     }
 
     const slug = slugify(name)
 
     if (!slug) {
-      return NextResponse.json(
-        { error: 'league name must contain letters or numbers' },
-        { status: 400 }
-      )
+      return jsonError('league name must contain letters or numbers', 400)
     }
 
     const existing = await prisma.league.findFirst({
-      where: { OR: [{ name: name.trim() }, { slug }] },
+      where: { OR: [{ name: { equals: name, mode: 'insensitive' } }, { slug }] },
     })
 
     if (existing) {
-      return NextResponse.json(
-        { error: 'a league with that name already exists' },
-        { status: 409 }
-      )
+      return jsonError('a league with that name already exists', 409)
     }
 
+    // The creator joins their own league.
     const league = await prisma.league.create({
-      data: { name: name.trim(), slug, description: description.trim() },
+      data: { name, slug, description, members: { create: { userId: user.id } } },
     })
 
-    return NextResponse.json({ league }, { status: 201 })
+    return NextResponse.json({ league: { ...league, joined: true } }, { status: 201 })
   } catch (error) {
-    console.error(error)
-    return NextResponse.json({ error: 'something went wrong' }, { status: 500 })
+    if (isUniqueViolation(error)) return jsonError('a league with that name already exists', 409)
+    return serverError(error)
   }
 }

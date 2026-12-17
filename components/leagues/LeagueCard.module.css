@@ -56,3 +56,8 @@
   background: var(--color-text-primary);
   border-color: var(--color-text-primary);
 }
+.joined {
+  color: var(--color-bg);
+  background: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}

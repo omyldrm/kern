@@ -1,22 +1,35 @@
+import Link from 'next/link'
 import styles from './LeagueCard.module.css'
 
 interface League {
   id: string
   name: string
+  slug: string
   description: string
   members: number
-  aesthetic: string
+  joined: boolean
 }
 
-export default function LeagueCard({ league }: { league: League }) {
+export default function LeagueCard({
+  league,
+  onToggleJoin,
+}: {
+  league: League
+  onToggleJoin: () => void
+}) {
   return (
     <article className={styles.card}>
       <div className={styles.top}>
-        <span className={styles.name}>#{league.name}</span>
+        <Link href={`/leagues/${league.slug}`} className={styles.name}>#{league.name}</Link>
         <span className={styles.members}>{league.members.toLocaleString()} members</span>
       </div>
       <p className={styles.description}>{league.description}</p>
-      <button className={styles.joinBtn}>join</button>
+      <button
+        className={`${styles.joinBtn} ${league.joined ? styles.joined : ''}`}
+        onClick={onToggleJoin}
+      >
+        {league.joined ? 'joined' : 'join'}
+      </button>
     </article>
   )
 }

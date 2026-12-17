@@ -3,54 +3,71 @@
 import { useState, useEffect } from 'react'
 import styles from './leagues.module.css'
 import LeagueCard from '@/components/leagues/LeagueCard'
+import { api } from '@/lib/client'
+import type { LeagueSummaryDTO } from '@/types'
 
-const AESTHETICS = ['all', 'goth', 'dark academia', 'vintage', 'streetwear', 'avant-garde', 'y2k', 'harajuku', 'cottagecore']
-
-interface League {
-  id: string
-  name: string
-  slug: string
-  description: string
-  _count: { members: number, posts: number }
-}
+const AESTHETICS = ['all', 'joined', 'goth', 'dark academia', 'vintage', 'streetwear', 'avant-garde', 'y2k', 'harajuku', 'cottagecore']
 
 export default function LeaguesPage() {
   const [activeFilter, setActiveFilter] = useState('all')
   const [search, setSearch] = useState('')
   const [showCreate, setShowCreate] = useState(false)
-  const [leagues, setLeagues] = useState<League[]>([])
+  const [leagues, setLeagues] = useState<LeagueSummaryDTO[]>([])
   const [newName, setNewName] = useState('')
   const [newDesc, setNewDesc] = useState('')
+  const [createError, setCreateError] = useState('')
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   useEffect(() => {
-    fetch('/api/leagues')
-      .then(res => res.json())
-      .then(data => {
-        setLeagues(data.leagues || [])
-        setLoading(false)
-      })
+    api<{ leagues: LeagueSummaryDTO[] }>('/api/leagues')
+      .then(data => setLeagues(data.leagues))
+      .catch(err => setError(err.message))
+      .finally(() => setLoading(false))
   }, [])
 
   const filtered = leagues.filter(l => {
-    const matchesFilter = activeFilter === 'all' || l.name === activeFilter
+    const matchesFilter =
+      activeFilter === 'all' || (activeFilter === 'joined' ? l.joined : l.name === activeFilter)
     const matchesSearch = l.name.toLowerCase().includes(search.toLowerCase())
     return matchesFilter && matchesSearch
   })
 
+  const toggleJoin = async (league: LeagueSummaryDTO) => {
+    try {
+      const data = await api<{ joined: boolean; memberCount: number }>(
+        `/api/leagues/${league.slug}/membership`,
+        { method: league.joined ? 'DELETE' : 'POST' }
+      )
+      setLeagues(prev =>
+        prev.map(l =>
+          l.id === league.id
+            ? { ...l, joined: data.joined, _count: { ...l._count, members: data.memberCount } }
+            : l
+        )
+      )
+    } catch (err) {
+      setError((err as Error).message)
+    }
+  }
+
   const handleCreate = async () => {
-    if (!newName || !newDesc) return
-    const res = await fetch('/api/leagues', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: newName, description: newDesc }),
-    })
-    const data = await res.json()
-    if (res.ok) {
-      setLeagues(prev => [...prev, { ...data.league, _count: { members: 0, posts: 0 } }])
+    if (!newName.trim() || !newDesc.trim()) {
+      setCreateError('give your league a name and a description.')
+      return
+    }
+    setCreateError('')
+    try {
+      const data = await api<{ league: LeagueSummaryDTO }>('/api/leagues', {
+        method: 'POST',
+        json: { name: newName, description: newDesc },
+      })
+      setLeagues(prev => [...prev, { ...data.league, joined: true, _count: { members: 1, posts: 0 } }])
       setNewName('')
       setNewDesc('')
       setShowCreate(false)
+    } catch (err) {
+      setCreateError((err as Error).message)
     }
   }
 
@@ -87,6 +104,8 @@ export default function LeaguesPage() {
       <div className={styles.leagues}>
         {loading ? (
           <p className={styles.empty}>loading...</p>
+        ) : error ? (
+          <p className={styles.empty}>{error}</p>
         ) : filtered.length > 0 ? (
           filtered.map(league => (
             <LeagueCard
@@ -94,10 +113,12 @@ export default function LeaguesPage() {
               league={{
                 id: league.id,
                 name: league.name,
+                slug: league.slug,
                 description: league.description,
                 members: league._count.members,
-                aesthetic: league.name,
+                joined: league.joined,
               }}
+              onToggleJoin={() => toggleJoin(league)}
             />
           ))
         ) : (
@@ -114,6 +135,7 @@ export default function LeaguesPage() {
               className={styles.modalInput}
               placeholder="league name"
               value={newName}
+              maxLength={40}
               onChange={e => setNewName(e.target.value)}
             />
             <textarea
@@ -121,8 +143,10 @@ export default function LeaguesPage() {
               placeholder="what belongs here? describe the aesthetic..."
               rows={3}
               value={newDesc}
+              maxLength={300}
               onChange={e => setNewDesc(e.target.value)}
             />
+            {createError && <p className={styles.modalSub}>{createError}</p>}
             <div className={styles.modalActions}>
               <button className={styles.modalCancel} onClick={() => setShowCreate(false)}>cancel</button>
               <button className={styles.modalSubmit} onClick={handleCreate}>create</button>

@@ -1,45 +1,31 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import bcrypt from 'bcryptjs'
+import { publicUser, setSessionCookie } from '@/lib/auth'
+import { jsonError, readJson, serverError, str } from '@/lib/api'
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   try {
-    const { email, password } = await req.json()
+    const body = await readJson(req)
+    const email = str(body?.email)
+    const password = typeof body?.password === 'string' ? body.password : ''
 
     if (!email || !password) {
-      return NextResponse.json(
-        { error: 'missing email or password' },
-        { status: 400 }
-      )
+      return jsonError('missing email or password', 400)
     }
 
-    const user = await prisma.user.findUnique({ where: { email } })
-
-    if (!user) {
-      return NextResponse.json(
-        { error: 'invalid credentials' },
-        { status: 401 }
-      )
-    }
-
-    const valid = await bcrypt.compare(password, user.passwordHash)
-
-    if (!valid) {
-      return NextResponse.json(
-        { error: 'invalid credentials' },
-        { status: 401 }
-      )
-    }
-
-    return NextResponse.json({
-      user: {
-        id: user.id,
-        username: user.username,
-        email: user.email,
-      },
+    const user = await prisma.user.findFirst({
+      where: { email: { equals: email, mode: 'insensitive' } },
     })
+
+    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+      return jsonError('invalid credentials', 401)
+    }
+
+    const res = NextResponse.json({ user: publicUser(user) })
+    setSessionCookie(res, user)
+    return res
   } catch (error) {
-    console.error(error)
-    return NextResponse.json({ error: 'something went wrong' }, { status: 500 })
+    return serverError(error)
   }
 }
